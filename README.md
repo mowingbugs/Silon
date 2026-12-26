@@ -53,9 +53,38 @@ The planned initial stack is:
 - **Python** for implementation and experimentation
 - **PyTorch** for tensor operations and neural-network training
 - **Git and GitHub** for version control, collaboration, and code review
+- **Docker and VS Code Dev Containers** for a shared development environment
 
-Tools and dependencies may be selected as the project develops. No additional
-frameworks or services are assumed to be in place.
+Python and PyTorch versions are pinned in the container configuration and
+dependency list. The initial environment uses CPU-only PyTorch; GPU/CUDA
+support can be added later if the project needs it.
+
+## Development setup
+
+### Requirements
+
+- Docker Desktop or Docker Engine
+- Visual Studio Code
+- The VS Code **Dev Containers** extension
+
+### Start the environment
+
+1. Clone the repository and open its folder in VS Code.
+2. Install the Dev Containers extension if prompted.
+3. Run **Dev Containers: Reopen in Container** from the Command Palette.
+4. Wait for the image to build. The container installs the pinned dependencies
+   from `requirements.txt`.
+
+Verify the environment in the VS Code terminal:
+
+```bash
+python --version
+python -c "import torch; print(torch.__version__); print(torch.rand(2, 2))"
+```
+
+The expected versions are Python `3.14.2` and PyTorch `2.15.0+cpu`. Project
+files remain in the repository folder on your machine, so Git works normally
+inside or outside the container.
 
 ## Proposed 16-week learning roadmap
 
@@ -88,6 +117,9 @@ and its foundations. We plan to:
    through a pull request.
 5. Record key decisions, experiments, and open questions so both engineers can
    build on the results.
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for ticket, commit, branch, and review
+conventions.
 
 ## Future exploration
 
